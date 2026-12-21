@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="cfIconStroke" x1="5" y1="5" x2="31" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18B8A8"/>
+      <stop offset="1" stop-color="#337DF4"/>
+    </linearGradient>
+    <linearGradient id="cfIconPlay" x1="15" y1="11" x2="26" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22C3B1"/>
+      <stop offset="1" stop-color="#2F80F5"/>
+    </linearGradient>
+  </defs>
+  <rect x="4.2" y="6.2" width="27.6" height="23.6" rx="7.3" stroke="url(#cfIconStroke)" stroke-width="2.4"/>
+  <path d="M8.1 13.2h2.7M8.1 22.8h2.7M25.2 13.2h2.7M25.2 22.8h2.7" stroke="url(#cfIconStroke)" stroke-width="1.9" stroke-linecap="round" opacity=".56"/>
+  <path d="m15.35 12.05 9.2 5.95-9.2 5.95V12.05Z" fill="url(#cfIconPlay)"/>
+</svg>

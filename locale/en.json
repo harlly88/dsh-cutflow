@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Cutflow video editor",
+    "description": "A local-first, non-destructive cutting room for editing video together with AI. Open the Cut view in a conversation, import media, arrange clips, type captions, overlay pictures and play a native preview. Reference .srt/.vtt subtitle files as library assets: their cues load into the caption track, and saving edits to the original file in any editor automatically reloads that track. AI tools edit the same live timeline; a subtitle change or picture insert only updates project data and never starts a render. Use Export MP4 explicitly for a separate FFmpeg H.264/AAC export. Media stays in the local Cutflow library. Requires FFmpeg and ffprobe on the host; preview codec support depends on the browser, and undo history lasts for the current plugin run."
+  }
+}
