@@ -4,7 +4,7 @@
 
 English | [简体中文](README_cn.md)
 
-Cutflow is an open-source, local-first, non-destructive video editing workbench for **DeepSeek Harness (DSH)**. It runs as a native DSH conversation view: you describe an edit in chat, the model calls deterministic Cutflow tools, and the same timeline updates in front of you. Only an explicit export starts encoding.
+Cutflow is an open-source, local-first, non-destructive video editing workbench for **DeepSeek Harness (DSH)**.  It runs as a native DSH conversation view: you describe an edit in chat, the model calls deterministic Cutflow tools, and the same timeline updates in front of you. Only an explicit export starts encoding.
 
 ![Cutflow editor: native preview, picture-in-picture overlay, captions and timeline](docs/screenshots/editor.png)
 
@@ -14,14 +14,14 @@ Cutflow is an open-source, local-first, non-destructive video editing workbench 
 
 Most AI video tools treat every change as a generation task. Cutflow treats an edit as structured data.
 
-| Action | What actually changes | Video encoding? |
-|---|---|---:|
-| Import media | Local media metadata is probed; uploaded media is copied, referenced media stays in place | No |
-| Edit a caption or let the AI rewrite it | Caption text/style in the project JSON, plus a new revision | **No** |
-| Move, trim, split, duplicate or delete clips | Timing fields in the project JSON, saved as a new revision | **No** |
-| Add a picture-in-picture, image, title or audio track | One clip record / overlay layer | **No** |
-| Play the preview | Browser-native video/audio/DOM layers follow one playhead | **No** |
-| **Export MP4** | Freeze the requested revision and launch an FFmpeg job | **Yes — only here** |
+| Action                                                | What actually changes                                                                     | Video encoding?     |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------- | -------------------:|
+| Import media                                          | Local media metadata is probed; uploaded media is copied, referenced media stays in place | No                  |
+| Edit a caption or let the AI rewrite it               | Caption text/style in the project JSON, plus a new revision                               | **No**              |
+| Move, trim, split, duplicate or delete clips          | Timing fields in the project JSON, saved as a new revision                                | **No**              |
+| Add a picture-in-picture, image, title or audio track | One clip record / overlay layer                                                           | **No**              |
+| Play the preview                                      | Browser-native video/audio/DOM layers follow one playhead                                 | **No**              |
+| **Export MP4**                                        | Freeze the requested revision and launch an FFmpeg job                                    | **Yes — only here** |
 
 ## Features
 
@@ -101,15 +101,15 @@ The model is instructed to inspect first, write with the current `expectedRevisi
 
 ## DSH tools
 
-| Tool | Purpose |
-|---|---|
-| `cutflow_create_project` | Create an empty project; defaults to the current DSH workspace |
-| `cutflow_list_projects` | List local projects with revision, duration and counts |
-| `cutflow_inspect_project` | Read complete assets/clips, current `revision` and stable IDs |
-| `cutflow_import_asset` | Register an in-workspace/allowed-root video, image, audio or `.srt/.vtt` subtitle as a read-only reference; does not copy it. Subtitle cues are parsed into editable captions and linked for automatic reload. |
-| `cutflow_edit` | One atomic batch: add/update/remove/duplicate/split clips, set canvas or rename. Supports `dryRun` and idempotent `requestId` |
-| `cutflow_export_video` | Freeze the current revision and start an MP4 export |
-| `cutflow_export_status` | Poll or cancel an export job |
+| Tool                      | Purpose                                                                                                                                                                                                        |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `cutflow_create_project`  | Create an empty project; defaults to the current DSH workspace                                                                                                                                                 |
+| `cutflow_list_projects`   | List local projects with revision, duration and counts                                                                                                                                                         |
+| `cutflow_inspect_project` | Read complete assets/clips, current `revision` and stable IDs                                                                                                                                                  |
+| `cutflow_import_asset`    | Register an in-workspace/allowed-root video, image, audio or `.srt/.vtt` subtitle as a read-only reference; does not copy it. Subtitle cues are parsed into editable captions and linked for automatic reload. |
+| `cutflow_edit`            | One atomic batch: add/update/remove/duplicate/split clips, set canvas or rename. Supports `dryRun` and idempotent `requestId`                                                                                  |
+| `cutflow_export_video`    | Freeze the current revision and start an MP4 export                                                                                                                                                            |
+| `cutflow_export_status`   | Poll or cancel an export job                                                                                                                                                                                   |
 
 Example transaction:
 
@@ -162,13 +162,13 @@ This path keeps a 149-cut project with eight static overlays and a two-second op
 
 ## Configuration
 
-| Setting | Default | Notes |
-|---|---|---|
-| `dataDir` | `$DSH_HOME/cutflow` (or user home `.dsh/cutflow`) | Projects JSON, managed assets, exports, temporary jobs |
-| `ffmpegPath` / `ffprobePath` | Find on `PATH` | Explicit absolute paths override |
-| `allowedRoots` | Workspace-based rules | Extra roots allowed for read-only reference media |
-| `maxUploadBytes` | `4294967296` (4 GiB) | Copy-based upload limit |
-| `preset` / `crf` | `veryfast` / `23` | libx264 output controls |
+| Setting                      | Default                                           | Notes                                                  |
+| ---------------------------- | ------------------------------------------------- | ------------------------------------------------------ |
+| `dataDir`                    | `$DSH_HOME/cutflow` (or user home `.dsh/cutflow`) | Projects JSON, managed assets, exports, temporary jobs |
+| `ffmpegPath` / `ffprobePath` | Find on `PATH`                                    | Explicit absolute paths override                       |
+| `allowedRoots`               | Workspace-based rules                             | Extra roots allowed for read-only reference media      |
+| `maxUploadBytes`             | `4294967296` (4 GiB)                              | Copy-based upload limit                                |
+| `preset` / `crf`             | `veryfast` / `23`                                 | libx264 output controls                                |
 
 Data layout under `dataDir`: `projects/*.json`, `assets/` (managed copies and cached posters), `exports/*.mp4`, and transient `jobs/<jobId>/`. The original files used through read-only references are never modified. Back up projects and media separately as needed.
 
